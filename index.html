@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Gaussian Splat with Video</title>
+    <style>
+        /* Basic page setup */
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #111;
+            font-family: 'Inter', sans-serif;
+            color: white;
+        }
+
+        /* Main container for the split-screen layout */
+        #main-container {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        /* Header styling */
+        header {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            letter-spacing: 1px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(6px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Styling for the left and right panels */
+        #video-container,
+        #canvas-container {
+            flex: 1;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ensure video and canvas fill their containers */
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Position the button container within the right-side canvas container */
+        .top-buttons {
+            position: absolute;
+            top: 60px; /* pushed below the header */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 8px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Styling for the buttons */
+        .top-buttons button {
+            padding: 8px 16px;
+            margin: 0 5px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .normal-btn {
+            background: #444;
+            color: white;
+        }
+        .normal-btn:hover {
+            background: #555;
+        }
+
+        .effect-btn {
+            background: #ff6600;
+            color: white;
+        }
+        .effect-btn:hover {
+            background: #ff8533;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>3D Gaussian Splatting</header>
+
+    <!-- Main flex container -->
+    <div id="main-container">
+        <!-- Left side for the video -->
+        <div id="video-container">
+            <video src="truck.mp4" 
+                   autoplay 
+                   muted 
+                   loop 
+                   playsinline>
+            </video>
+        </div>
+
+        <!-- Right side for the Three.js canvas -->
+        <div id="canvas-container">
+            <!-- Buttons are now inside the canvas container -->
+            <div class="top-buttons">
+                <button id="normalBtn" class="normal-btn">Normal</button>
+                <button id="effectBtn" class="effect-btn">Effect</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- three.js scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
